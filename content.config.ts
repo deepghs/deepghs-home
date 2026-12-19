@@ -1,4 +1,4 @@
-import { defineCollection, defineContentConfig } from '@nuxt/content'
+import { defineCollection, defineContentConfig, property } from '@nuxt/content'
 import { z } from 'zod'
 
 const Image = z.object({
@@ -28,9 +28,9 @@ export default defineContentConfig({
       type: 'page',
       source: 'blog/*.md',
       schema: z.object({
-        image: z.string().editor({ input: 'media' }),
+        image: property(z.string()).editor({ input: 'media' }),
         authors: z.array(Author).default([defaultAuthor]),
-        date: z.string().date(),
+        date: z.iso.date(),
         draft: z.boolean().default(false),
         category: z.enum(['Uncategorized', 'Tutorial', 'Release', 'Article']).default('Uncategorized'),
         tags: z.array(z.string())

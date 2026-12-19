@@ -15,7 +15,7 @@ export const getCommonSocialIcon: Record<string, string> = {
   'default': defaultSocialIcon,
   'Github': 'logos:github-icon',
   'HuggingFace': 'logos:hugging-face-icon',
-  'X': 'li-simple-icons-x',
+  'X': 'i-simple-icons-x',
   'LinkedIn': 'logos:linkedin-icon',
   'Ko-fi': 'simple-icons:kofi'
 }

@@ -1,0 +1,2 @@
+# Keep patch hashes stable and preserve the space marking empty context lines.
+patches/*.patch text eol=lf whitespace=-blank-at-eol

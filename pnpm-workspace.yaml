@@ -1,2 +1,11 @@
-onlyBuiltDependencies:
-  - better-sqlite3
+# Recheck these security overrides when updating their parent packages.
+overrides:
+  '@mapbox/node-pre-gyp@2.0.3>tar': ^8.1.10
+  '@nuxt/content@3.17.0>zod': ^4.6.7
+  readdir-glob@3.0.0>minimatch: ^11.0.19
+
+# node-pre-gyp 2 uses callbacks and streams that tar 8 replaced with promises.
+patchedDependencies:
+  '@mapbox/node-pre-gyp@2.0.3': patches/@mapbox__node-pre-gyp@2.0.3.patch
+
+useNodeVersion: 26.15.1
