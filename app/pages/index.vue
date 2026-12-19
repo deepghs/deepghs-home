@@ -1,11 +1,18 @@
 <template>
   <div>
-    <UPageHero :links="bannerLinks">
+    <UPageHero
+      :links="bannerLinks"
+      class="bg-linear-to-b from-primary-50 to-transparent dark:from-primary-950/50"
+      :ui="{
+        description: 'mx-auto max-w-4xl text-toned',
+        links: 'mx-auto grid max-w-xs grid-cols-2 gap-3 *:justify-center [&>:first-child]:col-span-full max-[360px]:grid-cols-1 sm:flex sm:max-w-none sm:gap-4'
+      }"
+    >
       <template #title>
-        <BannerLogo class="h-30" />
-        <span class="text-2xl text-gray-600 mt-2">{{
-          indexConfig.banner.subTitle
-        }}</span>
+        <AppLogo class="mx-auto h-auto w-full max-w-lg" />
+        <span class="mt-7 block text-lg tracking-wider text-primary sm:text-2xl">
+          {{ indexConfig.banner.subTitle }}
+        </span>
       </template>
       <template #description>
         <p>
@@ -15,7 +22,7 @@
     </UPageHero>
 
     <!-- Our Works -->
-    <UPageSection id="works">
+    <UPageSection id="works" :ui="{ title: 'text-primary' }">
       <template #title>
         {{ indexConfig.works.title }}
       </template>
@@ -30,7 +37,7 @@
             v-for="module in featuredWorkModules"
             :key="module.id"
             variant="soft"
-            class="space-y-4 rounded-2xl border border-gray-200/60 dark:border-gray-800/60"
+            class="space-y-4 rounded-2xl border border-primary-500/20 bg-primary-50/60 dark:bg-primary-950/30"
             :ui="{
               header: 'p-4'
             }"
@@ -41,7 +48,7 @@
                   <h3 class="text-2xl font-semibold">
                     {{ module.title }}
                   </h3>
-                  <p class="text-sm text-gray-500 dark:text-gray-400">
+                  <p class="text-sm text-toned">
                     {{ module.description }}
                   </p>
                 </div>
@@ -65,7 +72,7 @@
             </UPageGrid>
             <p
               v-else
-              class="text-sm text-gray-500 dark:text-gray-400"
+              class="text-sm text-toned"
             >
               {{ module.emptyMessage }}
             </p>
@@ -79,6 +86,8 @@
         :title="indexConfig.cta.title"
         variant="subtle"
         :links="ctaLinks"
+        class="bg-primary-50 ring-primary-500/20 dark:bg-primary-950/30"
+        :ui="{ title: 'text-primary' }"
       >
         <template #description>
           <MDC :value="ctaMD" tag="article" />

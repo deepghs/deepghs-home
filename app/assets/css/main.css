@@ -1,7 +1,53 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/montserrat/montserrat-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/montserrat/montserrat-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/montserrat/montserrat-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/montserrat/montserrat-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@theme static {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #ebfbfe;
+  --color-brand-100: #b5f2ff;
+  --color-brand-200: #7fe9ff;
+  --color-brand-300: #6fc8f0;
+  --color-brand-400: #60a6e0;
+  --color-brand-500: #5085d1;
+  --color-brand-600: #406cc2;
+  --color-brand-700: #2f52b3;
+  --color-brand-800: #26428f;
+  --color-brand-900: #1c316b;
+  --color-brand-950: #132148;
+  --color-pink-300: #ffaed4;
+}
+
 :root {
+  --ui-primary: var(--ui-color-primary-700);
   --ui-bg: white;
   --ui-bg-muted: var(--ui-color-neutral-50);
   --ui-bg-elevated: var(--ui-color-neutral-100);
@@ -10,6 +56,7 @@
 }
 
 .dark {
+  --ui-primary: var(--ui-color-primary-200);
   --ui-bg: var(--ui-color-neutral-900);
   --ui-bg-muted: var(--ui-color-neutral-800);
   --ui-bg-elevated: var(--ui-color-neutral-800);

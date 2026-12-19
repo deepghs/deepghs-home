@@ -36,7 +36,7 @@
       <UButton
         to="https://github.com/deepghs"
         target="_blank"
-        icon="logos:github-icon"
+        icon="i-simple-icons-github"
         aria-label="GitHub"
         color="neutral"
         variant="ghost"

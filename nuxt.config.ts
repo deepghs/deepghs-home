@@ -5,11 +5,15 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     '@nuxt/ui',
     '@nuxt/image',
-    '@nuxtjs/mdc',
-    'nuxt-og-image'
+    '@nuxtjs/mdc'
   ],
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
+  content: {
+    experimental: {
+      sqliteConnector: 'native'
+    }
+  },
   routeRules: {
     '/': { prerender: true }
   },
@@ -24,9 +28,16 @@ export default defineNuxtConfig({
   },
   icon: {
     clientBundle: {
-      scan: true,
+      scan: {
+        globInclude: [
+          'app/**/*.vue',
+          'app/types/**/*.ts',
+          'app/json/index/*.json',
+          'app/json/navigation-menu.json',
+          'content/**/*.md'
+        ]
+      },
       icons: ['mdi:location-on-outline', 'lucide:chevron-right', 'lucide:newspaper', 'solar:global-outline', 'basil:heart-solid']
     }
   }
-
 })

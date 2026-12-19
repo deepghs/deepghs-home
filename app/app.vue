@@ -3,10 +3,13 @@
     <UHeader>
       <template #left>
         <NuxtLink to="/">
-          <AppLogo class="w-auto h-9 shrink-0" />
+          <AppLogo class="h-8 w-auto shrink-0 sm:h-9" />
         </NuxtLink>
       </template>
       <UNavigationMenu :items="items" />
+      <template #body>
+        <UNavigationMenu orientation="vertical" :items="items" />
+      </template>
       <template #right>
         <UColorModeButton />
 
