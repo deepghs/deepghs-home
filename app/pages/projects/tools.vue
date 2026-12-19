@@ -1,8 +1,8 @@
 <template>
-  <UPage>
+  <UPage class="max-lg:px-4 sm:max-lg:px-6">
     <UPageHeader
       title="Tools"
-      description="A specialized toolkit for anime-style image generation and data processing."
+      description="Open-source Python tools for image processing, dataset collection and model evaluation. GitHub stars as of December 19, 2026."
     />
     <UPageBody>
       <DSearchArea
@@ -12,42 +12,25 @@
         :show-result="false"
         @after-search="afterSearch"
       />
-      <div class="w-full flex flex-row justify-between items-center select-none">
-        <div class="inline-flex items-center">
-          <span class="mr-2">Modalities:</span>
-          <URadioGroup
-            v-model="filterModality"
-            orientation="horizontal"
-            variant="table"
-            size="xs"
-            default-value="ALL"
-            :items="modalities"
-          />
-        </div>
-        <div class="inline-flex items-center">
-          <span class="mr-2">Sort by:</span>
-          <UDropdownMenu
-            :items="sortOptions"
-            :ui="{
-              content: 'w-34'
-            }"
-          >
-            <UButton
-              class="w-34"
-              :label="currentSortMode"
-              :icon="currentSortIcon"
-              color="neutral"
-              variant="outline"
-            />
-          </UDropdownMenu>
-        </div>
+      <div class="flex flex-col gap-3">
+        <DProjectFilters
+          v-model:modality="filterModality"
+          :modalities="modalities"
+          fixed-sort="Stars"
+        />
+        <DProjectTaskFilters
+          v-model="filterTaskTypeTags"
+          v-model:search="searchFilter"
+          :items="filteredTaskTypes"
+          :result-count="sortedTools.length"
+        />
       </div>
       <UEmpty v-if="sortedTools.length === 0" title="No projects found" />
       <UPageGrid v-else>
         <DWorkCard
-          v-for="(tool, index) in sortedTools"
+          v-for="tool in sortedTools"
           :id="tool.repo_id"
-          :key="index"
+          :key="tool.repo_id"
           class="select-none"
           :repo="tool"
         />
@@ -95,11 +78,7 @@
 
 <script setup lang="ts">
 import OurTools from '@/json/works/tools.json'
-import type { DropdownMenuItem } from '@nuxt/ui'
 import type { DeepGHSProject } from '~/types/projects'
-
-const currentSortMode = ref('Downloads')
-const currentSortIcon = ref('mdi:download')
 
 const searchFilter = ref('')
 const filterModality = ref('ALL')
@@ -109,10 +88,10 @@ const searchStoreFields = [
   'repo_id',
   'repo_type',
   'name',
+  'url',
   'abstract',
   'bio',
-  'likes',
-  'downloads',
+  'stars',
   'keywords',
   'task_types',
   'modality',
@@ -168,7 +147,7 @@ const indexedTools = computed(() => {
       ...tool,
       id: index,
       repo_type: 'tool' as const,
-      name: formatRepoName(tool.repo_id)
+      name: tool.name || formatRepoName(tool.repo_id)
     }
   })
   return tools
@@ -191,42 +170,8 @@ const sortedTools = computed(() => {
     )
   }
 
-  if (currentSortMode.value === 'Likes') {
-    return filtered.sort((a, b) => {
-      if (b.likes == a.likes) {
-        return (b.downloads || 0) - (a.downloads || 0)
-      } else {
-        return (b.likes || 0) - (a.likes || 0)
-      }
-    })
-  } else {
-    return filtered.sort((a, b) => {
-      if (b.downloads == a.downloads) {
-        return (b.likes || 0) - (a.likes || 0)
-      } else {
-        return (b.downloads || 0) - (a.downloads || 0)
-      }
-    })
-  }
+  return filtered.sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0))
 })
-
-const sortOptions: DropdownMenuItem[] = [
-  {
-    label: 'Downloads',
-    icon: 'mdi:download',
-    onSelect: () => onSortChange('Downloads', 'mdi:download')
-  },
-  {
-    label: 'Likes',
-    icon: 'basil:heart-solid',
-    onSelect: () => onSortChange('Likes', 'basil:heart-solid')
-  }
-]
-
-function onSortChange(sort: string, icon: string) {
-  currentSortMode.value = sort
-  currentSortIcon.value = icon
-}
 
 function formatRepoName(repo_id: string): string {
   return repo_id
@@ -239,5 +184,3 @@ function afterSearch(result: any) {
   searchTools.value = result
 }
 </script>
-
-<style lang="scss" scoped></style>

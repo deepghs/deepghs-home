@@ -1,5 +1,5 @@
 <template>
-  <UPage>
+  <UPage class="max-lg:px-4 sm:max-lg:px-6">
     <UPageHeader
       title="Spaces"
       description="Our AI App Spaces on Hugging Face"
@@ -12,46 +12,26 @@
         :show-result="false"
         @after-search="afterSearch"
       />
-      <div class="w-full flex flex-row justify-between items-center select-none">
-        <div class="inline-flex items-center">
-          <span class="mr-2">Modalities:</span>
-          <DRadioGroup
-            v-model="filterModality"
-            orientation="horizontal"
-            size="xs"
-            :options="modalityOptions"
-          >
-            <template #right="{ option }">
-              <UBadge class="font-bold rounded" size="xs" variant="outline">
-                {{ modalityCounts[option.value as string] ?? 0 }}
-              </UBadge>
-            </template>
-          </DRadioGroup>
-        </div>
-        <div class="inline-flex items-center">
-          <span class="mr-2">Sort by:</span>
-          <UDropdownMenu
-            :items="sortOptions"
-            :ui="{
-              content: 'w-34'
-            }"
-          >
-            <UButton
-              class="w-34"
-              :label="currentSortMode"
-              :icon="currentSortIcon"
-              color="neutral"
-              variant="outline"
-            />
-          </UDropdownMenu>
-        </div>
+      <div class="flex flex-col gap-3">
+        <DProjectFilters
+          v-model:modality="filterModality"
+          :modalities="modalities"
+          :counts="modalityCounts"
+          fixed-sort="Likes"
+        />
+        <DProjectTaskFilters
+          v-model="filterTaskTypeTags"
+          v-model:search="searchFilter"
+          :items="filteredTaskTypes"
+          :result-count="sortedDatasets.length"
+        />
       </div>
       <UEmpty v-if="sortedDatasets.length === 0" title="No projects found" />
       <UPageGrid v-else>
         <DWorkCard
-          v-for="(space, index) in sortedDatasets"
+          v-for="space in sortedDatasets"
           :id="space.repo_id"
-          :key="index"
+          :key="space.repo_id"
           class="select-none"
           :repo="space"
         />
@@ -102,11 +82,7 @@
 
 <script setup lang="ts">
 import OurDatasets from '@/json/works/spaces.json'
-import type { DropdownMenuItem } from '@nuxt/ui'
 import type { DeepGHSProject } from '~/types/projects'
-
-const currentSortMode = ref('Downloads')
-const currentSortIcon = ref('mdi:download')
 
 const searchFilter = ref('')
 const filterModality = ref('ALL')
@@ -171,10 +147,6 @@ const modalities = computed(() => {
   )
   return ['ALL', ...origin]
 })
-
-const modalityOptions = computed(() =>
-  modalities.value.map(value => ({ label: value, value }))
-)
 
 const modalityCounts = computed<Record<string, number>>(() => {
   const counts: Record<string, number> = {
@@ -243,42 +215,8 @@ const sortedDatasets = computed(() => {
     )
   }
 
-  if (currentSortMode.value === 'Likes') {
-    return filtered.sort((a, b) => {
-      if (b.likes == a.likes) {
-        return (b.downloads || 0) - (a.downloads || 0)
-      } else {
-        return (b.likes || 0) - (a.likes || 0)
-      }
-    })
-  } else {
-    return filtered.sort((a, b) => {
-      if (b.downloads == a.downloads) {
-        return (b.likes || 0) - (a.likes || 0)
-      } else {
-        return (b.downloads || 0) - (a.downloads || 0)
-      }
-    })
-  }
+  return filtered.sort((a, b) => (b.likes ?? 0) - (a.likes ?? 0))
 })
-
-const sortOptions: DropdownMenuItem[] = [
-  {
-    label: 'Downloads',
-    icon: 'mdi:download',
-    onSelect: () => onSortChange('Downloads', 'mdi:download')
-  },
-  {
-    label: 'Likes',
-    icon: 'basil:heart-solid',
-    onSelect: () => onSortChange('Likes', 'basil:heart-solid')
-  }
-]
-
-function onSortChange(sort: string, icon: string) {
-  currentSortMode.value = sort
-  currentSortIcon.value = icon
-}
 
 function formatRepoName(repo_id: string): string {
   return repo_id
@@ -291,5 +229,3 @@ function afterSearch(result: any) {
   searchDatasets.value = result
 }
 </script>
-
-<style lang="scss" scoped></style>

@@ -10,28 +10,27 @@
     "children": [
       {
         "label": "Spaces",
-        "description": "Our AI App Spaces on Hugging Face.",
+        "description": "Try image tagging, character detection and other interactive demos in your browser.",
         "icon": "mdi:application",
         "to": "/projects/spaces"
       },
       {
         "label": "Datasets",
-        "description": "Danbooru2024, Sankaku, Gelbooru, Yand.re, Rule34, and more.",
+        "description": "Browse image collections, character indexes and annotations for training and evaluation.",
         "icon": "solar:database-bold",
         "to": "/projects/datasets"
       },
       {
         "label": "Models",
         "icon": "oui:nav-models",
-        "description": "models for distinguishing anime from real images, categorizing artwork styles, detecting anthropomorphic characters, predicting visual appeal, and recognizing decade-specific styles",
+        "description": "Find pretrained models for tagging illustrations, detecting faces and classifying audio.",
         "to": "/projects/models"
       },
       {
         "label": "Tools",
         "icon": "mdi:tools",
-        "description": "a specialized toolkit for anime-style image generation and data processing",
-        "to": "/projects/tools",
-        "disabled": true
+        "description": "Use our Python libraries to prepare datasets, process images and evaluate generated artwork.",
+        "to": "/projects/tools"
       }
     ]
   },

@@ -1,5 +1,5 @@
 <template>
-  <UPage>
+  <UPage class="max-lg:px-4 sm:max-lg:px-6">
     <UPageHeader
       title="Models"
       description="models for distinguishing anime from real images, categorizing artwork styles, detecting anthropomorphic characters, predicting visual appeal, and recognizing decade-specific styles"
@@ -12,46 +12,26 @@
         :show-result="false"
         @after-search="afterSearch"
       />
-      <div class="w-full flex flex-row justify-between items-center select-none">
-        <div class="inline-flex items-center">
-          <span class="mr-2">Modalities:</span>
-          <DRadioGroup
-            v-model="filterModality"
-            orientation="horizontal"
-            size="xs"
-            :options="modalityOptions"
-          >
-            <template #right="{ option }">
-              <UBadge class="font-bold rounded" size="xs" variant="outline">
-                {{ modalityCounts[option.value as string] ?? 0 }}
-              </UBadge>
-            </template>
-          </DRadioGroup>
-        </div>
-        <div class="inline-flex items-center">
-          <span class="mr-2">Sort by:</span>
-          <UDropdownMenu
-            :items="sortOptions"
-            :ui="{
-              content: 'w-34'
-            }"
-          >
-            <UButton
-              class="w-34"
-              :label="currentSortMode"
-              :icon="currentSortIcon"
-              color="neutral"
-              variant="outline"
-            />
-          </UDropdownMenu>
-        </div>
+      <div class="flex flex-col gap-3">
+        <DProjectFilters
+          v-model:modality="filterModality"
+          v-model:sort="currentSortMode"
+          :modalities="modalities"
+          :counts="modalityCounts"
+        />
+        <DProjectTaskFilters
+          v-model="filterTaskTypeTags"
+          v-model:search="searchFilter"
+          :items="filteredTaskTypes"
+          :result-count="sortedModels.length"
+        />
       </div>
       <UEmpty v-if="sortedModels.length === 0" title="No projects found" />
       <UPageGrid v-else>
         <DWorkCard
-          v-for="(model, index) in sortedModels"
+          v-for="model in sortedModels"
           :id="model.repo_id"
-          :key="index"
+          :key="model.repo_id"
           class="select-none"
           :repo="model"
         />
@@ -102,11 +82,9 @@
 
 <script setup lang="ts">
 import OurModels from '@/json/works/models.json'
-import type { DropdownMenuItem } from '@nuxt/ui'
 import type { DeepGHSProject } from '~/types/projects'
 
 const currentSortMode = ref('Downloads')
-const currentSortIcon = ref('mdi:download')
 
 const searchFilter = ref('')
 const filterModality = ref('ALL')
@@ -171,10 +149,6 @@ const modalities = computed(() => {
   )
   return ['ALL', ...origin]
 })
-
-const modalityOptions = computed(() =>
-  modalities.value.map(value => ({ label: value, value }))
-)
 
 const modalityCounts = computed<Record<string, number>>(() => {
   const counts: Record<string, number> = {
@@ -262,24 +236,6 @@ const sortedModels = computed(() => {
   }
 })
 
-const sortOptions: DropdownMenuItem[] = [
-  {
-    label: 'Downloads',
-    icon: 'mdi:download',
-    onSelect: () => onSortChange('Downloads', 'mdi:download')
-  },
-  {
-    label: 'Likes',
-    icon: 'basil:heart-solid',
-    onSelect: () => onSortChange('Likes', 'basil:heart-solid')
-  }
-]
-
-function onSortChange(sort: string, icon: string) {
-  currentSortMode.value = sort
-  currentSortIcon.value = icon
-}
-
 function formatRepoName(repo_id: string): string {
   return repo_id
     .replace('deepghs/', '')
@@ -291,5 +247,3 @@ function afterSearch(result: any) {
   searchModels.value = result
 }
 </script>
-
-<style lang="scss" scoped></style>

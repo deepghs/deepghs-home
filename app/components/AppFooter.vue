@@ -49,6 +49,9 @@
 const footerLinks = [{
   label: 'Quick Links',
   children: [{
+    label: 'Projects',
+    to: '/projects'
+  }, {
     label: 'Blog',
     to: '/blog'
   }]

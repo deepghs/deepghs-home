@@ -1,19 +1,86 @@
 [
   {
-    "abstract": "This is a test tool abstract.",
-    "bio": "This is a test tool bio.",
-    "created_at": 1763483683.9941177,
-    "downloads": null,
-    "keywords": [
-      "Test"
-    ],
-    "libraries": [
-      "test libraries"
-    ],
-    "likes": 999,
-    "modality": ["Image", "Text", "Multi-Modal"],
-    "repo_id": "deepghs/test-tool",
+    "repo_id": "deepghs/imgutils",
     "repo_type": "tool",
-    "task_types": ["Image Classification"]
+    "name": "imgutils",
+    "url": "https://github.com/deepghs/imgutils",
+    "bio": "Detect faces and compare characters across anime illustrations.",
+    "abstract": "Use image analysis models from Python to find characters, measure visual similarity and group images of the same character.",
+    "created_at": 1678242740,
+    "stars": 435,
+    "modality": ["Image"],
+    "task_types": ["Image Processing", "Object Detection", "Image Similarity"],
+    "libraries": ["dghs-imgutils"],
+    "keywords": ["anime", "CCIP", "clustering"]
+  },
+  {
+    "repo_id": "deepghs/waifuc",
+    "repo_type": "tool",
+    "name": "waifuc",
+    "url": "https://github.com/deepghs/waifuc",
+    "bio": "Collect and prepare image datasets for training character models.",
+    "abstract": "Build a collection pipeline that filters similar images, crops and resizes examples, and adds tags before exporting the dataset.",
+    "created_at": 1687839279,
+    "stars": 411,
+    "modality": ["Image", "Video"],
+    "task_types": ["Dataset Preparation", "Image Tagging"],
+    "libraries": ["waifuc"],
+    "keywords": ["collection", "deduplication", "training"]
+  },
+  {
+    "repo_id": "deepghs/cheesechaser",
+    "repo_type": "tool",
+    "name": "cheesechaser",
+    "url": "https://github.com/deepghs/cheesechaser",
+    "bio": "Retrieve individual images from indexed dataset archives on Hugging Face.",
+    "abstract": "Look up files by ID and use the archive index to fetch selected images without downloading an entire collection.",
+    "created_at": 1713689549,
+    "stars": 85,
+    "modality": ["Image", "Files"],
+    "task_types": ["Dataset Access"],
+    "libraries": ["cheesechaser"],
+    "keywords": ["Hugging Face", "archives", "index"]
+  },
+  {
+    "repo_id": "deepghs/sdeval",
+    "repo_type": "tool",
+    "name": "sdeval",
+    "url": "https://github.com/deepghs/sdeval",
+    "bio": "Evaluate the images produced by Stable Diffusion models.",
+    "abstract": "Compare generated characters with reference images using CCIP and check batches of results for visual artifacts.",
+    "created_at": 1697600152,
+    "stars": 27,
+    "modality": ["Image"],
+    "task_types": ["Model Evaluation", "Image Similarity"],
+    "libraries": ["sdeval"],
+    "keywords": ["Stable Diffusion", "CCIP", "fidelity"]
+  },
+  {
+    "repo_id": "deepghs/hfutils",
+    "repo_type": "tool",
+    "name": "hfutils",
+    "url": "https://github.com/deepghs/hfutils",
+    "bio": "Transfer files and archives to and from the Hugging Face Hub.",
+    "abstract": "Manage uploads and downloads for model and dataset repositories from a Python script or the command line.",
+    "created_at": 1703395220,
+    "stars": 26,
+    "modality": ["Files"],
+    "task_types": ["Dataset Access", "File Management"],
+    "libraries": ["hfutils"],
+    "keywords": ["Hugging Face", "CLI", "archives"]
+  },
+  {
+    "repo_id": "deepghs/realutils",
+    "repo_type": "tool",
+    "name": "realutils",
+    "url": "https://github.com/deepghs/realutils",
+    "bio": "Locate objects and faces in photographs with pretrained models.",
+    "abstract": "Run YOLO detectors from Python and use their bounding boxes to inspect or crop photos for an image dataset.",
+    "created_at": 1709544315,
+    "stars": 15,
+    "modality": ["Image"],
+    "task_types": ["Image Processing", "Object Detection"],
+    "libraries": ["dghs-realutils"],
+    "keywords": ["photography", "YOLO", "face detection"]
   }
 ]

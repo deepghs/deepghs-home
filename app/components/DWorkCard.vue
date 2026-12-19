@@ -1,18 +1,15 @@
 <template>
   <UPageCard
-    :class="{
-      'lg:col-span-3': detailOpened
-    }"
+    :class="{ 'lg:col-span-3': detailOpened }"
     :ui="{
-      header: 'w-full',
-      body: 'w-full',
-      footer: 'w-full'
+      header: 'w-full wrap-anywhere',
+      footer: 'w-full wrap-anywhere'
     }"
   >
     <template #header>
       <div>
-        <div class="text-base text-pretty font-semibold text-highlighted">
-          {{ repo.name }}
+        <div :id="titleId" class="text-base text-pretty font-semibold text-highlighted">
+          {{ repo.name ?? repo.repo_id }}
         </div>
         <div class="text-[15px] text-pretty text-muted mt-1">
           {{ repo.bio }}
@@ -20,95 +17,61 @@
       </div>
     </template>
     <template #footer>
-      <div class="flex w-full items-center mb-2">
-        <div class="flex-1 flex items-center select-none">
-          <div class="flex items-center">
-            <UIcon name="basil:heart-solid" class="size-5 text-secondary-300" size="xs" />
-            <span class="ml-2 text-xs text-muted"> {{ repo.likes }} </span>
-          </div>
-          <div v-if="repo.repo_type !== 'space'" class="flex items-center ml-4">
-            <UIcon name="mdi:download" class="size-5 text-primary-500 dark:text-primary-200" size="xs" />
-            <span class="ml-2 text-xs text-muted">
-              {{ repo.downloads }}
-            </span>
-          </div>
+      <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
+          <span v-if="repo.stars != null" class="flex items-center gap-1.5">
+            <UIcon name="i-lucide-star" class="size-5 text-primary" />
+            {{ repo.stars }} <span class="sr-only">GitHub stars</span>
+          </span>
+          <span v-if="repo.likes != null" class="flex items-center gap-1.5">
+            <UIcon name="basil:heart-solid" class="size-5 text-secondary-300" />
+            {{ repo.likes }} <span class="sr-only">likes</span>
+          </span>
+          <span v-if="repo.downloads != null" class="flex items-center gap-1.5">
+            <UIcon name="mdi:download" class="size-5 text-primary-500 dark:text-primary-200" />
+            {{ repo.downloads }} <span class="sr-only">downloads</span>
+          </span>
         </div>
-        <UButton color="primary" size="sm" @click.prevent="onExpandBtnClicked">
-          More
+        <UButton
+          size="sm"
+          :aria-expanded="detailOpened"
+          :aria-controls="detailsId"
+          :aria-describedby="titleId"
+          @click="detailOpened = !detailOpened"
+        >
+          {{ detailOpened ? 'Less' : 'More' }}
         </UButton>
       </div>
-      <UCollapsible :open="detailOpened" class="flex flex-col gap-2">
+      <UCollapsible :id="detailsId" :open="detailOpened">
         <template #content>
-          <div class="flex flex-row flex-wrap jsutify-start align-center items-center mt-2">
-            <span class="text-xs text-muted mr-2">Modality:</span>
-            <UButton
-              v-for="mod in repo.modality"
-              :key="'md-' + mod"
-              color="primary"
-              variant="subtle"
-              size="xs"
-              class="rounded-full mr-1 mb-1"
+          <div class="divide-y divide-default">
+            <div
+              v-for="group in tags"
+              :key="group.label"
+              class="flex flex-wrap items-center gap-1 py-2"
             >
-              {{ mod }}
-            </UButton>
-          </div>
-          <USeparator />
-          <div class="flex flex-row flex-wrap jsutify-start align-center items-center mt-2">
-            <span class="text-xs text-muted mr-2">Task Types:</span>
-            <UButton
-              v-for="task_type in repo.task_types"
-              :key="'tt-' + task_type"
-              color="primary"
-              variant="subtle"
-              size="xs"
-              class="rounded-full mr-1 mb-1"
-            >
-              {{ task_type }}
-            </UButton>
-          </div>
-          <USeparator />
-          <div class="flex flex-row flex-wrap jsutify-start align-center items-center mt-2">
-            <span class="text-xs text-muted mr-2">Libraries:</span>
-            <UButton
-              v-for="library in repo.libraries"
-              :key="'lr-' + library"
-              color="primary"
-              variant="subtle"
-              size="xs"
-              class="rounded-full mr-1 mb-1"
-            >
-              {{ library }}
-            </UButton>
-          </div>
-          <USeparator />
-          <div class="flex flex-row flex-wrap jsutify-start align-center items-center mt-2">
-            <span class="text-xs text-muted mr-2">Keywords:</span>
-            <UButton
-              v-for="keyword in repo.keywords"
-              :key="'kw-' + keyword"
-              color="primary"
-              variant="subtle"
-              class="text-xs rounded-full px-2 py-1 mr-2 mb-2"
-            >
-              {{ keyword }}
-            </UButton>
-          </div>
-          <USeparator />
-          <div class="my-2">
-            <div class="text-xs text-muted">
-              {{ repo.abstract }}
+              <span class="mr-1 text-xs text-muted">{{ group.label }}</span>
+              <UBadge
+                v-for="tag in group.values"
+                :key="tag"
+                variant="subtle"
+                size="xs"
+                class="max-w-full rounded-full whitespace-normal"
+              >
+                {{ tag }}
+              </UBadge>
             </div>
-          </div>
-          <USeparator />
-          <div class="mt-2">
-            <div class="flex flex-row-reverse w-full items-center">
+            <p v-if="repo.abstract" class="py-3 text-sm text-toned">
+              {{ repo.abstract }}
+            </p>
+            <div class="flex justify-end pt-3">
               <UButton
-                color="primary"
-                icon="logos:hugging-face-icon"
+                :icon="repo.repo_type === 'tool' ? 'i-simple-icons-github' : 'logos:hugging-face-icon'"
+                :to="repoUrl"
+                :aria-describedby="titleId"
                 size="sm"
-                :to="`https://huggingface.co/${repo.repo_type}s/${repo.repo_id}`"
                 variant="outline"
-                trailing-icon="i-lucide-arrow-right"
+                trailing-icon="i-lucide-arrow-up-right"
                 target="_blank"
               >
                 Repo
@@ -124,17 +87,28 @@
 <script setup lang="ts">
 import type { DeepGHSProject } from '@/types/projects'
 
-const { repo } = defineProps({
-  repo: {
-    type: Object as () => DeepGHSProject,
-    required: true
-  }
-})
+const { repo } = defineProps<{ repo: DeepGHSProject }>()
 
+const titleId = useId()
+const detailsId = useId()
 const detailOpened = ref(false)
 
-function onExpandBtnClicked() {
-  console.log('onExpandBtnClicked')
-  detailOpened.value = !detailOpened.value
-}
+const repoUrl = computed(() => {
+  if (repo.url) return repo.url
+
+  const roots: Record<DeepGHSProject['repo_type'], string> = {
+    model: 'https://huggingface.co',
+    dataset: 'https://huggingface.co/datasets',
+    space: 'https://huggingface.co/spaces',
+    tool: 'https://github.com'
+  }
+  return `${roots[repo.repo_type]}/${repo.repo_id}`
+})
+
+const tags = computed(() => [
+  { label: 'Modality', values: repo.modality },
+  { label: 'Task types', values: repo.task_types },
+  { label: 'Libraries', values: repo.libraries },
+  { label: 'Keywords', values: repo.keywords }
+].filter(group => group.values?.length))
 </script>

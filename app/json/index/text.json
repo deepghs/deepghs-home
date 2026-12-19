@@ -5,15 +5,13 @@
     "links": [
       {
         "label": "View Projects",
-        "to": "https://github.com/orgs/deepghs/repositories",
-        "target": "_blank",
+        "to": "/projects",
         "trailingIcon": "ph:projector-screen-chart-fill",
         "size": "xl"
       },
       {
         "label": "Learn More",
-        "to": "#",
-        "target": "_blank",
+        "to": "/about",
         "icon": "mdi:info-outline",
         "size": "xl",
         "color": "neutral",
@@ -32,30 +30,7 @@
   },
   "works": {
     "title": "Our Works",
-    "description": "✅ 100% non-profit | ✅ Fully open-source | ✅ Zero paywalls (forever!)",
-    "items": [
-      {
-        "title": "Datasets",
-        "description": "Danbooru2024, Sankaku, Gelbooru, Yand.re, Rule34, and more.",
-        "icon": "material-symbols:dataset",
-        "to": "https://huggingface.co/deepghs/datasets",
-        "variant": "subtle"
-      },
-      {
-        "title": "Models",
-        "description": "models for distinguishing anime from real images, categorizing artwork styles, detecting anthropomorphic characters, predicting visual appeal, and recognizing decade-specific styles",
-        "icon": "oui:nav-models",
-        "to": "https://huggingface.co/deepghs/models",
-        "variant": "subtle"
-      },
-      {
-        "title": "Tools",
-        "description": "a specialized toolkit for anime-style image generation and data processing",
-        "icon": "mdi:tools",
-        "to": "https://huggingface.co/deepghs/spaces",
-        "variant": "subtle"
-      }
-    ]
+    "description": "✅ 100% non-profit | ✅ Fully open-source | ✅ Zero paywalls (forever!)"
   },
   "cta": {
     "title": "Want to Join?",

@@ -1,10 +1,10 @@
 <template>
   <UCard class="select-none">
-    <div class="flex items-center">
-      <div class="mr-2">
-        <UAvatar :src="avatar" :alt="member.name" size="3xl" />
+    <div class="flex items-center gap-3">
+      <div>
+        <UAvatar :src="avatar" :alt="member.name" size="3xl" class="max-[400px]:size-12" />
       </div>
-      <div class="flex-1 ml-2">
+      <div class="min-w-0 flex-1 wrap-anywhere">
         <!-- member name -->
         <div>
           <span class="text-lg font-bold">
@@ -13,15 +13,15 @@
         </div>
         <!-- member role -->
         <div>
-          <span class="text-sm text-blue-500">
+          <span class="text-sm text-primary">
             {{ member.role }}
           </span>
         </div>
         <!-- member location with icon -->
         <div v-if="member.location" class="flex items-center">
-          <UIcon name="mdi:location-on-outline" />
+          <UIcon name="mdi:location-on-outline" class="shrink-0" />
           <div class="ml-1">
-            <span class="text-sm text-gray-500">
+            <span class="text-sm text-muted">
               {{ member.location }}
             </span>
           </div>
@@ -35,45 +35,61 @@
       </div>
       <!-- extra actions -->
       <div v-if="member.detail">
-        <UPopover>
-          <UButton class="rounded-full" label="Detail" color="neutral" variant="subtle" />
-          <template #content>
-            <div class="max-w-lg rounded-md p-4 select-none">
-              <div v-if="member.detail.sign" class="mb-2">
+        <UModal
+          :title="member.name"
+          :description="member.role ?? undefined"
+          :ui="{
+            overlay: 'z-50',
+            content: 'z-50 wrap-anywhere',
+            wrapper: 'pe-10',
+            close: 'size-10 justify-center',
+            body: 'min-h-0 overscroll-contain'
+          }"
+        >
+          <UButton
+            class="rounded-full"
+            label="Detail"
+            :aria-label="`Details for ${member.name}`"
+            color="neutral"
+            variant="subtle"
+          />
+          <template #body>
+            <div class="space-y-4">
+              <div v-if="member.detail.sign">
                 <span class="text-sm font-bold">
                   "{{ member.detail.sign }}"
                 </span>
               </div>
-              <div v-if="member.detail.bio" class="mb-4">
-                <p class="text-sm text-gray-500">
+              <div v-if="member.detail.bio">
+                <p class="text-sm leading-relaxed text-toned">
                   {{ member.detail.bio }}
                 </p>
               </div>
-              <div v-if="member.detail.expertise && member.detail.expertise.length > 0" class="mb-4">
+              <div v-if="member.detail.expertise?.length">
                 <span class="text-sm font-bold">
                   Expertise
                 </span>
                 <div class="flex flex-wrap gap-2 mt-2">
-                  <!-- outline round border tag for each expertise -->
-                  <UButton
+                  <UBadge
                     v-for="(item, index) in member.detail.expertise"
                     :key="'exp-' + index"
                     color="primary"
                     variant="subtle"
-                    class="text-xs rounded-full px-2 py-1 mr-2 mb-2"
+                    class="max-w-full rounded-full whitespace-normal"
                   >
                     {{ item }}
-                  </UButton>
+                  </UBadge>
                 </div>
               </div>
-              <div v-if="member.detail.social && member.detail.social.length > 0">
+              <div v-if="member.detail.social?.length">
                 <span class="text-sm font-bold">
                   Social Links
                 </span>
-                <div class="flex gap-2">
+                <div class="flex flex-wrap gap-2">
                   <UButton
                     v-for="social in member.detail.social"
                     :key="social.platform"
+                    class="max-w-full whitespace-normal text-left"
                     target="_blank"
                     :to="social.url"
                     :icon="getSocialIcon(social)"
@@ -86,7 +102,7 @@
               </div>
             </div>
           </template>
-        </UPopover>
+        </UModal>
       </div>
     </div>
   </UCard>
