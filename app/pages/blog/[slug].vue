@@ -40,30 +40,32 @@
         <UPageBody>
           <ContentRenderer v-if="article.body" :value="article" />
 
-          <div class="flex items-center justify-between mt-12 not-prose">
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-12 not-prose">
             <ULink to="/blog" class="text-primary"> ← Back to blog </ULink>
             <div class="flex justify-end items-center gap-1.5">
               <UButton
                 icon="i-lucide-link"
+                label="Copy URL"
                 variant="ghost"
                 color="neutral"
                 @click="copyLink"
-              >
-                <span class="sr-only">Copy URL</span>
-                Copy URL
-              </UButton>
+              />
               <UButton
-                v-for="(link, index) in socialLinks"
-                :key="index"
-                v-bind="link"
+                v-for="link in socialLinks"
+                :key="link.to"
+                :icon="link.icon"
+                :to="link.to"
+                :aria-label="`DeepGHS on ${link.label}`"
                 variant="ghost"
                 color="neutral"
                 target="_blank"
-              >
-                <span class="sr-only">Nuxt on {{ link.label }}</span>
-              </UButton>
+              />
             </div>
           </div>
+          <p v-if="showManualCopy" role="status" class="not-prose mt-2 text-sm">
+            Couldn't access the clipboard. Select and copy the article link below.
+            <span class="block select-all break-all font-medium">{{ articleUrl }}</span>
+          </p>
         </UPageBody>
 
         <template #right>
@@ -104,11 +106,18 @@ if (!article.value) {
 
 const title = article.value.seo?.title || article.value.title
 const description = article.value.seo?.description || article.value.description
+const articleUrl = `https://deepghs.org${article.value.path.replace(/\/+$/, '')}/`
+const showManualCopy = ref(false)
+
+useHead({
+  link: [{ rel: 'canonical', href: articleUrl }]
+})
 
 useSeoMeta({
   titleTemplate: '%s · DeepGHS Blog',
   title,
   description,
+  ogUrl: articleUrl,
   ogDescription: description,
   ogTitle: `${title} · DeepGHS Blog`
 })
@@ -118,7 +127,7 @@ const socialLinks = computed(() =>
     ? []
     : [
         {
-          label: 'Github',
+          label: 'GitHub',
           icon: 'logos:github-icon',
           to: `https://github.com/deepghs`
         },
@@ -135,17 +144,18 @@ const socialLinks = computed(() =>
       ]
 )
 
-function copyLink() {
-  copy(`https://nuxt.com${article.value?.path || '/'}`, {
+async function copyLink() {
+  const success = await copy(articleUrl, {
     title: 'Link copied to clipboard',
     icon: 'i-lucide-copy-check'
   })
+  showManualCopy.value = !success
 }
 
 const links = [
   {
     icon: 'mdi:github',
-    label: 'Github',
+    label: 'GitHub',
     to: 'https://github.com/deepghs/',
     target: '_blank'
   },

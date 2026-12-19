@@ -1,27 +1,25 @@
-import type { Toast } from '@nuxt/ui/runtime/composables/useToast.js'
-import { useClipboard as _useClipboard } from '@vueuse/core'
-
-type toastOptions = {
-  title?: string
-  description?: string
-  icon?: string
-  color?: 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'error' | 'important' | 'neutral'
-}
+import type { Toast } from '@nuxt/ui/composables'
+import { refAutoReset } from '@vueuse/core'
 
 export const useClipboard = () => {
-  const { copy: _copy, copied } = _useClipboard()
-
+  const copied = refAutoReset(false, 1500)
   const toast = useToast()
 
-  const copy = (source: string, optionsOptions?: toastOptions) => {
-    _copy(source)
-    if (optionsOptions) {
-      toast.add(optionsOptions as Partial<Toast>)
+  async function copy(source: string, successToast?: Partial<Toast>) {
+    try {
+      await navigator.clipboard.writeText(source)
+    } catch {
+      copied.value = false
+      return false
     }
+
+    copied.value = true
+    if (successToast) toast.add(successToast)
+    return true
   }
 
   return {
     copy,
-    copied
+    copied: readonly(copied)
   }
 }

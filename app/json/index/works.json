@@ -2,7 +2,7 @@
   {
     "id": "models",
     "title": "Our Models",
-    "description": "Most popular models ranked by downloads.",
+    "description": "Models with the most likes on Hugging Face.",
     "cta": {
       "label": "View all models",
       "to": "/projects/models"
@@ -12,7 +12,7 @@
   {
     "id": "datasets",
     "title": "Our Datasets",
-    "description": "Top datasets ranked by downloads.",
+    "description": "Datasets with the most likes on Hugging Face.",
     "cta": {
       "label": "View all datasets",
       "to": "/projects/datasets"
@@ -22,7 +22,7 @@
   {
     "id": "spaces",
     "title": "Our Spaces",
-    "description": "Top community playgrounds ranked by likes.",
+    "description": "Spaces with the most likes on Hugging Face.",
     "cta": {
       "label": "View all spaces",
       "to": "/projects/spaces"

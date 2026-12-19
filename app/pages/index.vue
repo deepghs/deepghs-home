@@ -77,6 +77,9 @@
               {{ module.emptyMessage }}
             </p>
           </UCard>
+          <p class="text-center text-sm text-muted">
+            Likes and downloads are from our November 2025 Hugging Face catalog.
+          </p>
         </div>
       </template>
     </UPageSection>
@@ -105,7 +108,6 @@ import WorksTemplate from '~/json/index/works.json'
 import OurDatasets from '~/json/works/datasets.json'
 import OurModels from '~/json/works/models.json'
 import OurSpaces from '~/json/works/spaces.json'
-// import OurTools from '~/json/works/tools.json'
 
 import type { ButtonProps } from '@nuxt/ui'
 import type { DeepGHSProject } from '~/types/projects'
@@ -114,74 +116,22 @@ import type { WorkModule } from '~/types'
 const bannerLinks: ButtonProps[] = indexConfig.banner.links as ButtonProps[]
 const ctaLinks: ButtonProps[] = indexConfig.cta.links as ButtonProps[]
 
-const formatRepoName = (repoId: string) => repoId.split('/')[1] ?? repoId
-
-const normalizeRepo = (repo: DeepGHSProject) => {
-  return {
-    ...repo,
-    name: repo.name ?? formatRepoName(repo.repo_id)
-  }
+const catalogs: Record<string, DeepGHSProject[]> = {
+  datasets: OurDatasets as DeepGHSProject[],
+  models: OurModels as DeepGHSProject[],
+  spaces: OurSpaces as DeepGHSProject[]
 }
 
-const selectTopRepos = (
-  items: DeepGHSProject[],
-  metric: 'downloads' | 'likes',
-  limit = 3
-) => {
-  return [...items]
-    .sort((a, b) => (b[metric] ?? 0) - (a[metric] ?? 0))
-    .slice(0, limit)
-    .map(normalizeRepo)
-}
-
-// 从OurDatasets,OurModels,OurSpaces中各获取下载数最多的前三。
-const mostFavoriteDatasets = selectTopRepos(
-  OurDatasets as DeepGHSProject[],
-  'likes'
-)
-const mostFavoriteModels = selectTopRepos(
-  OurModels as DeepGHSProject[],
-  'likes'
-)
-const mostFavoriteSpaces = selectTopRepos(
-  OurSpaces as DeepGHSProject[],
-  'likes'
-)
-
-const featuredWorkModules = computed<WorkModule[]>(() => {
-  const modules: WorkModule[] = WorksTemplate.map((module) => {
-    switch (module.id) {
-      case 'datasets':
-        return {
-          ...module,
-          repos: mostFavoriteDatasets,
-          emptyMessage: 'Datasets will appear here once available.'
-        }
-      case 'models':
-        return {
-          ...module,
-          repos: mostFavoriteModels,
-          emptyMessage: 'Models will appear here once available.'
-        }
-      case 'spaces':
-        return {
-          ...module,
-          repos: mostFavoriteSpaces,
-          emptyMessage: 'No spaces to highlight yet.'
-        }
-      // case 'tools':
-      //   return {
-      //     ...module,
-      //     repos: OurTools,
-      //     emptyMessage: 'No tools to highlight yet.'
-      //   }
-      default:
-        return module
-    }
-  })
-
-  return modules
-})
+const featuredWorkModules: WorkModule[] = WorksTemplate.map(module => ({
+  ...module,
+  repos: [...(catalogs[module.id] ?? [])]
+    .sort((a, b) => (b.likes ?? 0) - (a.likes ?? 0) || (b.downloads ?? 0) - (a.downloads ?? 0))
+    .slice(0, 3)
+    .map(repo => ({
+      ...repo,
+      name: repo.name ?? repo.repo_id.split('/')[1] ?? repo.repo_id
+    }))
+}))
 
 const ctaMD = `
 **We want YOU if**:  

@@ -69,7 +69,8 @@ const items = computed<NavigationMenuItem[]>(() => {
     if (item.label === 'Home') {
       isActived = route.path === '/'
     } else if (!item.to && item.children && item.children.length > 0) {
-      isActived = item.children.some(child => route.path.startsWith(child.to || ''))
+      isActived = route.path.replace(/\/$/, '') === '/projects'
+        || item.children.some(child => route.path.startsWith(child.to))
     } else if (item.to) {
       isActived = route.path.startsWith(item.to)
     } else {

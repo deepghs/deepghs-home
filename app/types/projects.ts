@@ -1,11 +1,13 @@
 export interface DeepGHSProject {
   repo_id: string
   repo_type: 'space' | 'dataset' | 'model' | 'tool'
+  url?: string
   id?: number
   name?: string
   abstract?: string
   bio?: string
   likes?: number
+  stars?: number
   downloads?: number | null
   keywords?: string[]
   task_types?: string[]
