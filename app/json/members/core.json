@@ -202,6 +202,43 @@
     "username": "7eu7d7"
   },
   {
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/63d3a01ae149f591b950f5e8/JbJ_YtCHf20dm4T1wu1_s.png",
+    "detail": {
+      "bio": "As one of China’s earliest pioneers in the AIGC landscape, L_A_X is a recognized expert in both AI technology research and creative application. He is the creator of the \"Cyber Coser\" genre and holds the #1 Overall Rank on Civitai, with his open-source models such as NoobAI accumulating over 20 million generations globally.L_A_X serves as the Leader of Laxhar Lab and the initiator of the NoobAI project. His technical contributions include authoring the open-source Anime Aesthetics Valuation (AAV) system. He is also a co-founder of the DCTN community and a regional committee member for the Tokyo AI Festival.A trusted partner of NovelAI, L_A_X frequently serves as a technical consultant for leading AIGC companies and a judge for major creative competitions.",
+      "expertise": [
+        "Frontier Computer Vision Technologies",
+        "Novel Model Architecture Research",
+        "Anime-Style Model Training",
+        "Text-to-Image Generation",
+        "Human Pose Estimation",
+        "ControlNet Processing"
+      ],
+      "sign": "Interest and love are what truly fuel the growth of AIGC.",
+      "social": [
+        {
+          "platform": "HuggingFace",
+          "url": "https://huggingface.co/Laxhar"
+        },
+        {
+          "platform": "Civitai",
+          "url": "https://civitai.com/user/L_A_X"
+        }
+      ]
+    },
+    "fullname": "L_A_X",
+    "location": null,
+    "name": "L_A_X",
+    "num_datasets": 0,
+    "num_followers": 32,
+    "num_following": 3,
+    "num_models": 1,
+    "num_papers": 0,
+    "num_spaces": 0,
+    "role": "Developer & Model Trainer",
+    "type": "core",
+    "username": "LAXMAYDAY"
+  },
+  {
     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/63e2580bf0740bec2bfe526b/lE68kGYWqsB2Wd4CL4pod.png",
     "detail": {
       "bio": "Crystal427 specializes in parameter-efficient fine-tuning techniques for both language and diffusion models. Their work focuses on developing specialized models for creative applications including novel writing and text-to-image generation. They have created PEFT-adapted language models optimized for text generation tasks and LoKR fine-tuned versions of diffusion models for efficient image generation. Their contributions include developing adapter models for novel writing using CausalLM architectures and implementing efficient fine-tuning methods for large-scale diffusion models. They also maintain text datasets for language modeling applications and are involved with multiple AI development organizations including DeepGHS and BangumiBase.",
@@ -266,41 +303,38 @@
     "username": "SumomoLee"
   },
   {
-    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/63d3a01ae149f591b950f5e8/JbJ_YtCHf20dm4T1wu1_s.png",
+    "avatar": "https://avatars.githubusercontent.com/u/80593214?v=4",
     "detail": {
-      "bio": "As one of China’s earliest pioneers in the AIGC landscape, L_A_X is a recognized expert in both AI technology research and creative application. He is the creator of the \"Cyber Coser\" genre and holds the #1 Overall Rank on Civitai, with his open-source models such as NoobAI accumulating over 20 million generations globally.L_A_X serves as the Leader of Laxhar Lab and the initiator of the NoobAI project. His technical contributions include authoring the open-source Anime Aesthetics Valuation (AAV) system. He is also a co-founder of the DCTN community and a regional committee member for the Tokyo AI Festival.A trusted partner of NovelAI, L_A_X frequently serves as a technical consultant for leading AIGC companies and a judge for major creative competitions.",
+      "bio": "全栈算法",
       "expertise": [
-        "Frontier Computer Vision Technologies",
-        "Novel Model Architecture Research",
-        "Anime-Style Model Training",
-        "Text-to-Image Generation",
-        "Human Pose Estimation",
-        "ControlNet Processing"
+        "Computer Vision",
+        "AI Research",
+        "Model Training"
       ],
-      "sign": "Interest and love are what truly fuel the growth of AIGC.",
+      "sign": "深度不学习碳基模型",
       "social": [
         {
-          "platform": "HuggingFace",
-          "url": "https://huggingface.co/Laxhar"
+          "platform": "Github",
+          "url": "https://github.com/yidhar"
         },
         {
-          "platform": "Civitai",
-          "url": "https://civitai.com/user/L_A_X"
+          "platform": "HuggingFace",
+          "url": "https://huggingface.co/yidhar"
         }
       ]
     },
-    "fullname": "L_A_X",
-    "location": null,
-    "name": "L_A_X",
+    "fullname": "yidhar",
+    "location": "China",
+    "name": "yidhar",
     "num_datasets": 0,
-    "num_followers": 32,
-    "num_following": 3,
-    "num_models": 1,
+    "num_followers": 0,
+    "num_following": 0,
+    "num_models": 0,
     "num_papers": 0,
     "num_spaces": 0,
-    "role": "Developer & Model Trainer",
+    "role": "Developer",
     "type": "core",
-    "username": "LAXMAYDAY"
+    "username": "yidhar"
   },
   {
     "avatar": "https://cdn.xinhe-info.cn/dev/2bfee3986f30f2ee7fa4b2a9d4f12355.png",
