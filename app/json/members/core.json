@@ -266,6 +266,43 @@
     "username": "SumomoLee"
   },
   {
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/63d3a01ae149f591b950f5e8/JbJ_YtCHf20dm4T1wu1_s.png",
+    "detail": {
+      "bio": "As one of China’s earliest pioneers in the AIGC landscape, L_A_X is a recognized expert in both AI technology research and creative application. He is the creator of the \"Cyber Coser\" genre and holds the #1 Overall Rank on Civitai, with his open-source models such as NoobAI accumulating over 20 million generations globally.L_A_X serves as the Leader of Laxhar Lab and the initiator of the NoobAI project. His technical contributions include authoring the open-source Anime Aesthetics Valuation (AAV) system. He is also a co-founder of the DCTN community and a regional committee member for the Tokyo AI Festival.A trusted partner of NovelAI, L_A_X frequently serves as a technical consultant for leading AIGC companies and a judge for major creative competitions.",
+      "expertise": [
+        "Frontier Computer Vision Technologies",
+        "Novel Model Architecture Research",
+        "Anime-Style Model Training",
+        "Text-to-Image Generation",
+        "Human Pose Estimation",
+        "ControlNet Processing"
+      ],
+      "sign": "Interest and love are what truly fuel the growth of AIGC.",
+      "social": [
+        {
+          "platform": "HuggingFace",
+          "url": "https://huggingface.co/Laxhar"
+        },
+        {
+          "platform": "Civitai",
+          "url": "https://civitai.com/user/L_A_X"
+        }
+      ]
+    },
+    "fullname": "L_A_X",
+    "location": null,
+    "name": "L_A_X",
+    "num_datasets": 0,
+    "num_followers": 32,
+    "num_following": 3,
+    "num_models": 1,
+    "num_papers": 0,
+    "num_spaces": 0,
+    "role": "Developer & Model Trainer",
+    "type": "core",
+    "username": "LAXMAYDAY"
+  },
+  {
     "avatar": "https://cdn.xinhe-info.cn/dev/2bfee3986f30f2ee7fa4b2a9d4f12355.png",
     "detail": {
       "social": [
