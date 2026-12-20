@@ -337,6 +337,41 @@
     "username": "yidhar"
   },
   {
+    "avatar": "https://raw.githubusercontent.com/PoTaTo-Mika/PoTaTo-Mika.github.io/main/assets/touxiang.png",
+    "detail": {
+      "bio": "https://potato-mika.github.io",
+      "expertise": [
+        "Computer Vision",
+        "Speech Algorithm",
+        "AI Research",
+        "Model Training"
+      ],
+      "sign": "最后一次拥抱我吧，哪怕只有海风",
+      "social": [
+        {
+          "platform": "Github",
+          "url": "https://github.com/PoTaTo-Mika"
+        },
+        {
+          "platform": "HuggingFace",
+          "url": "https://huggingface.co/PoTaTo721"
+        }
+      ]
+    },
+    "fullname": "PoTaTo Zhang",
+    "location": "China",
+    "name": "PoTaTo",
+    "num_datasets": 0,
+    "num_followers": 0,
+    "num_following": 0,
+    "num_models": 0,
+    "num_papers": 0,
+    "num_spaces": 0,
+    "role": "Developer",
+    "type": "core",
+    "username": "PoTaTo"
+  },
+  {
     "avatar": "https://avatars.githubusercontent.com/u/17426654?v=4",
     "detail": {
       "social": [
