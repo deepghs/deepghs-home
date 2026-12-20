@@ -2,12 +2,18 @@
   <UCard class="select-none">
     <div class="flex items-center gap-3">
       <div>
-        <UAvatar :src="avatar" :alt="member.name" size="3xl" class="max-[400px]:size-12" />
+        <UAvatar
+          :src="avatar"
+          :alt="member.name"
+          size="3xl"
+          class="max-[400px]:size-12"
+          loading="lazy"
+        />
       </div>
       <div class="min-w-0 flex-1 wrap-anywhere">
         <!-- member name -->
         <div>
-          <span class="text-lg font-bold">
+          <span dir="auto" class="text-lg font-bold">
             {{ member.name }}
           </span>
         </div>
