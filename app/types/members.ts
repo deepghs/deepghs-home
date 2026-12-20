@@ -1,6 +1,7 @@
 import type { SocialLink } from './common'
 
 export interface Member {
+  username: string
   name: string
   role?: string | null
   type?: string | null

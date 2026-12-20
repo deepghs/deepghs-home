@@ -1,86 +1,176 @@
 <template>
-  <div class="bg-linear-to-b from-primary-50 to-transparent to-80% dark:from-primary-950/50">
-    <UContainer class="max-w-5xl py-12 sm:py-20">
-      <h1 class="text-4xl font-bold tracking-tight text-primary sm:text-5xl">
-        About DeepGHS
-      </h1>
-      <p class="mt-4 max-w-3xl text-lg text-pretty leading-relaxed text-toned">
-        {{ description }}
-      </p>
-      <div class="mt-10 grid items-start gap-8 md:grid-cols-5 md:gap-12">
-        <section class="md:col-span-3">
-          <h2 class="text-2xl font-semibold text-highlighted">
-            What we build
-          </h2>
-          <p class="mt-4 leading-relaxed text-toned">
-            How do you find the same character across thousands of illustrations?
-            Our models can detect faces, tag artwork and compare characters across images.
-            You can try them in your browser through
-            <ULink to="/projects/spaces" class="text-primary underline underline-offset-4">Spaces</ULink>.
-          </p>
-          <p class="mt-4 leading-relaxed text-toned">
-            For larger projects, we share training datasets and Python libraries.
-            Use <strong>waifuc</strong> to prepare an image collection or <strong>imgutils</strong>
-            to group similar characters and filter your results.
-          </p>
-          <div class="mt-6 flex flex-wrap gap-3">
-            <UButton to="/projects" trailing-icon="i-lucide-arrow-right" size="lg">
-              View projects
-            </UButton>
-            <UButton to="/members" variant="outline" size="lg">
-              Meet the team
-            </UButton>
-          </div>
-        </section>
-        <section class="rounded-2xl bg-default p-6 ring ring-default md:col-span-2 sm:p-8">
-          <h2 class="text-2xl font-semibold text-highlighted">
-            Get involved
-          </h2>
-          <p class="mt-4 leading-relaxed text-toned">
-            Share an idea, report an issue or show us what you’ve built. To join the team,
-            send a project you’re proud of and tell us what you’d like to work on.
-          </p>
-          <div class="mt-5 flex flex-col items-start gap-2">
-            <UButton
-              to="https://github.com/deepghs"
-              target="_blank"
-              icon="i-simple-icons-github"
-              variant="link"
-              class="px-0"
-            >
-              Explore GitHub
-            </UButton>
-            <UButton
-              to="https://discord.gg/EAW4WqFdKY"
-              target="_blank"
-              icon="i-simple-icons-discord"
-              variant="link"
-              class="px-0"
-            >
-              Join our Discord
-            </UButton>
-            <UButton
-              to="mailto:narugo1992@deepghs.org"
-              icon="i-lucide-mail"
-              variant="link"
-              class="px-0"
-            >
-              Email us
-            </UButton>
-          </div>
-        </section>
-      </div>
-    </UContainer>
+  <div>
+    <SitePageHeader eyebrow="Open-source community" title="About DeepGHS" :description="description">
+      <template #actions>
+        <NuxtLink class="site-action" to="/projects" :prefetch="false">
+          View projects <UIcon name="i-lucide-arrow-right" />
+        </NuxtLink>
+        <NuxtLink class="site-action secondary" to="/members" :prefetch="false">
+          Meet the team <UIcon name="i-lucide-users" />
+        </NuxtLink>
+      </template>
+      <template #aside>
+        <div class="studio">
+          <img
+            src="/images/community/studio.webp"
+            alt="Illustration of three developers gathered around a laptop in a seaside studio"
+            width="960"
+            height="640"
+            fetchpriority="high"
+          >
+          <SiteSparkles />
+        </div>
+      </template>
+    </SitePageHeader>
+
+    <div class="site-shell site-section about">
+      <section>
+        <h2>What we build</h2>
+        <p class="site-sub">
+          How do you find the same character across thousands of illustrations?
+          Our models can detect faces, tag artwork and compare characters across images.
+          Try them in your browser with
+          <NuxtLink to="/projects/spaces" :prefetch="false">Spaces</NuxtLink>.
+        </p>
+        <p class="site-sub">
+          For larger projects, we share
+          <NuxtLink to="/projects/datasets" :prefetch="false">training datasets</NuxtLink>
+          and Python libraries. Use
+          <NuxtLink :to="projectLinks.waifuc" :prefetch="false">waifuc</NuxtLink>
+          to prepare an image collection or
+          <NuxtLink :to="projectLinks.imgutils" :prefetch="false">imgutils</NuxtLink>
+          to group similar characters and filter your results.
+        </p>
+        <NuxtLink class="site-link" to="/blog/we-are-deepghs" :prefetch="false">
+          Read our introduction <UIcon name="i-lucide-arrow-right" />
+        </NuxtLink>
+      </section>
+      <section class="involve">
+        <h2>Get involved</h2>
+        <p class="site-sub">
+          Share an idea, report an issue or show us what you’ve built. To join the team,
+          send a project you’re proud of and tell us what you’d like to work on.
+        </p>
+        <a
+          v-for="link in contacts"
+          :key="link.label"
+          :href="link.href"
+          :target="link.href.startsWith('mailto:') ? undefined : '_blank'"
+          rel="noopener"
+          class="site-link"
+        >
+          <UIcon :name="link.icon" />{{ link.label }}<UIcon name="i-lucide-arrow-up-right" />
+        </a>
+      </section>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-const description = 'DeepGHS (Deep Generative anime Hobbyist Syndicate) is a non-profit community of anime fans and developers building open-source tools for anime and illustration.'
+import community from '~/json/community.json'
 
+const description = 'DeepGHS (Deep Generative anime Hobbyist Syndicate) is a non-profit community of anime fans and developers building open-source tools for anime and illustration.'
+const contacts = [
+  { label: 'Explore GitHub', icon: 'i-simple-icons-github', href: 'https://github.com/deepghs' },
+  { label: 'Join our Discord', icon: 'i-simple-icons-discord', href: community.discord },
+  { label: 'Email us', icon: 'i-lucide-mail', href: 'mailto:' + community.email }
+]
 useSeoMeta({
-  title: 'About DeepGHS',
+  title: 'About',
   description,
   ogTitle: 'About DeepGHS',
-  ogDescription: description
+  ogDescription: description,
+  ogImage: 'https://deepghs.org/images/community/studio.webp'
 })
 </script>
+
+<style scoped>
+.studio {
+  position: relative;
+  isolation: isolate;
+  max-width: 530px;
+}
+.studio img {
+  aspect-ratio: 3 / 2;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 4px #ffffffcf,
+    var(--site-lift);
+}
+.studio::before {
+  position: absolute;
+  content: '';
+  inset: 0 1% -1% 1%;
+  transform: rotate(4deg);
+  background: linear-gradient(30deg, var(--site-pink), var(--site-cyan));
+  border-radius: 18px;
+  z-index: -1;
+}
+.studio svg {
+  position: absolute;
+  top: -6%;
+  right: -10%;
+  width: 18%;
+  height: auto;
+  filter: drop-shadow(0 2px 0 white) drop-shadow(0 -2px 0 white);
+}
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
+  align-items: start;
+  gap: 8%;
+}
+.about .site-sub {
+  margin: 17px 0;
+}
+.site-sub a {
+  color: var(--site-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--site-dim);
+}
+.site-sub a:hover {
+  text-decoration-color: var(--site-accent);
+}
+.about .site-link {
+  justify-content: flex-start;
+  width: fit-content;
+}
+.involve {
+  padding: clamp(22px, 3vw, 36px);
+  background: linear-gradient(140deg, var(--site-sky), var(--site-wash));
+  border-radius: 18px;
+}
+.involve h2 {
+  font-size: 25px;
+}
+.involve .site-sub {
+  font-size: 15px;
+}
+.involve .site-link {
+  width: 100%;
+  gap: 12px;
+  min-height: 48px;
+}
+.involve .site-link + .site-link {
+  border-top: 1px solid var(--site-line);
+}
+.involve .site-link span:last-child {
+  margin-left: auto;
+}
+@media (max-width: 800px) {
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 25px;
+  }
+  .studio {
+    margin: 10px auto 4px;
+  }
+  .studio svg {
+    right: -3.5%;
+  }
+}
+</style>

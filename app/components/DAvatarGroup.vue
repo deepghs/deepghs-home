@@ -1,77 +1,63 @@
 <template>
-  <div class="inline-flex flex-row justify-start">
+  <div class="portraits" aria-hidden="true">
     <UAvatar
-      v-for="(avatar, index) in renderAvatar"
-      :key="`avatar-${index}`"
-      class="relative ring-bg ring-3 -me-2"
-      :src="avatar.src || ''"
+      v-for="avatar in avatars.slice(0, max)"
+      :key="avatar.name"
+      :src="avatar.src || undefined"
       :alt="avatar.name"
-      :size="size"
+      size="3xl"
+      class="portrait"
+      color="primary"
+      decoding="async"
     />
-    <UAvatar
-      v-if="renderMoreUsers"
-      class="relative ring-bg ring-3 -me-2"
-      :text="`+${exceedingNumber}`"
-      :size="size"
-    />
+    <span v-if="avatars.length > max" class="portrait remaining">
+      +{{ avatars.length - max }}
+    </span>
   </div>
 </template>
 
-<script lang="ts" setup>
+<script setup lang="ts">
 import type { Avatar } from '~/types/common'
 
-type Size = '3xl' | 'md' | '3xs' | '2xs' | 'xs' | 'sm' | 'lg' | 'xl' | '2xl'
-
-const { max, size, avatars } = defineProps({
-  max: {
-    type: Number,
-    default: 5
-  },
-  size: {
-    type: String as () => Size,
-    default: '3xl'
-  },
-  avatars: {
-    type: Array as () => Array<Avatar>,
-    default: () => []
-  }
-})
-
-const renderMoreUsers = computed(() => avatars.length > max)
-
-const exceedingNumber = computed(() => avatars.length - max)
-
-const renderAvatar = computed<Array<Avatar>>(() => {
-  if (!avatars || avatars.length === 0) {
-    return []
-  }
-
-  if (avatars.length <= max) {
-    return avatars.map((avatar) => {
-      return {
-        src: preprocessAvatar(avatar.src),
-        name: avatar.name
-      }
-    })
-  }
-
-  return avatars.slice(0, max).map((avatar) => {
-    return {
-      src: preprocessAvatar(avatar.src),
-      name: avatar.name
-    }
-  })
-})
-
-function preprocessAvatar(avatarPath: string | null | undefined) {
-  if (!avatarPath) {
-    return ''
-  }
-
-  if (avatarPath.startsWith('/')) {
-    return `https://huggingface.co${avatarPath}`
-  }
-
-  return avatarPath
-}
+const { max = 5 } = defineProps<{
+  avatars: Avatar[]
+  max?: number
+}>()
 </script>
+
+<style scoped>
+.portraits {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 4px;
+  isolation: isolate;
+}
+.portrait {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--site-sky);
+  box-shadow: 0 0 0 4px var(--site-paper), 0 8px 22px #21418625;
+  width: clamp(42px, 5.2vw, 72px);
+  height: clamp(42px, 5.2vw, 72px);
+}
+.portrait + .portrait {
+  margin-left: -8px;
+}
+.portrait:nth-child(even) {
+  transform: translateY(-9px);
+}
+.portrait:nth-child(odd) {
+  transform: translateY(6px);
+}
+.remaining {
+  color: var(--site-paper);
+  background: var(--site-accent);
+  font-size: clamp(12px, 1.45vw, 18px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+</style>
