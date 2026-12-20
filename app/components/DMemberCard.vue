@@ -1,148 +1,132 @@
 <template>
-  <UCard class="select-none">
-    <div class="flex items-center gap-3">
-      <div>
-        <UAvatar
-          :src="avatar"
-          :alt="member.name"
-          size="3xl"
-          class="max-[400px]:size-12"
-          loading="lazy"
-        />
-      </div>
-      <div class="min-w-0 flex-1 wrap-anywhere">
-        <!-- member name -->
-        <div>
-          <span dir="auto" class="text-lg font-bold">
-            {{ member.name }}
-          </span>
-        </div>
-        <!-- member role -->
-        <div>
-          <span class="text-sm text-primary">
-            {{ member.role }}
-          </span>
-        </div>
-        <!-- member location with icon -->
-        <div v-if="member.location" class="flex items-center">
-          <UIcon name="mdi:location-on-outline" class="shrink-0" />
-          <div class="ml-1">
-            <span class="text-sm text-muted">
-              {{ member.location }}
-            </span>
-          </div>
-        </div>
-        <!-- <div v-if="member.num_papers || member.num_followers">
-          <span class="text-sm text-gray-500">
-            <span v-if="member.num_papers">{{ member.num_papers }} papers</span>,
-            <span v-if="member.num_followers">{{ member.num_followers }} followers</span>
-          </span>
-        </div> -->
-      </div>
-      <!-- extra actions -->
-      <div v-if="member.detail">
-        <UModal
-          :title="member.name"
-          :description="member.role ?? undefined"
-          :ui="{
-            overlay: 'z-50',
-            content: 'z-50 wrap-anywhere',
-            wrapper: 'pe-10',
-            close: 'size-10 justify-center',
-            body: 'min-h-0 overscroll-contain'
-          }"
-        >
-          <UButton
-            class="rounded-full"
-            label="Detail"
-            :aria-label="`Details for ${member.name}`"
-            color="neutral"
-            variant="subtle"
-          />
-          <template #body>
-            <div class="space-y-4">
-              <div v-if="member.detail.sign">
-                <span class="text-sm font-bold">
-                  "{{ member.detail.sign }}"
-                </span>
-              </div>
-              <div v-if="member.detail.bio">
-                <p class="text-sm leading-relaxed text-toned">
-                  {{ member.detail.bio }}
-                </p>
-              </div>
-              <div v-if="member.detail.expertise?.length">
-                <span class="text-sm font-bold">
-                  Expertise
-                </span>
-                <div class="flex flex-wrap gap-2 mt-2">
-                  <UBadge
-                    v-for="(item, index) in member.detail.expertise"
-                    :key="'exp-' + index"
-                    color="primary"
-                    variant="subtle"
-                    class="max-w-full rounded-full whitespace-normal"
-                  >
-                    {{ item }}
-                  </UBadge>
-                </div>
-              </div>
-              <div v-if="member.detail.social?.length">
-                <span class="text-sm font-bold">
-                  Social Links
-                </span>
-                <div class="flex flex-wrap gap-2">
-                  <UButton
-                    v-for="social in member.detail.social"
-                    :key="social.platform"
-                    class="max-w-full whitespace-normal text-left"
-                    target="_blank"
-                    :to="social.url"
-                    :icon="getSocialIcon(social)"
-                    color="primary"
-                    variant="ghost"
-                  >
-                    {{ social.platform }}
-                  </UButton>
-                </div>
-              </div>
-            </div>
-          </template>
-        </UModal>
-      </div>
-    </div>
-  </UCard>
+  <component
+    :is="member.detail ? 'button' : 'div'"
+    :type="member.detail ? 'button' : undefined"
+    class="member-card"
+    :class="{ founder: member.type === 'founder' }"
+    :aria-label="member.detail ? `Details for ${member.name}` : undefined"
+    :aria-haspopup="member.detail ? 'dialog' : undefined"
+    @click="member.detail && emit('view', $event)"
+  >
+    <UAvatar
+      :src="member.avatar || undefined"
+      :alt="member.name"
+      size="3xl"
+      color="primary"
+      class="avatar"
+      loading="lazy"
+      decoding="async"
+    />
+    <span class="identity">
+      <strong dir="auto">{{ member.name }}</strong>
+      <span v-if="member.role" class="role">{{ member.role }}</span>
+      <span v-if="member.location" class="location">
+        <UIcon name="i-lucide-map-pin" class="shrink-0" /> {{ member.location }}
+      </span>
+    </span>
+    <span v-if="member.type === 'founder' && member.detail?.bio" class="introduction">
+      {{ member.detail.bio }}
+    </span>
+    <UIcon v-if="member.detail" name="i-lucide-chevron-right" class="arrow" />
+  </component>
 </template>
 
 <script setup lang="ts">
-import type { Member } from '@/types/members'
-import { getCommonSocialIcon, type SocialLink } from '~/types/common'
+import type { Member } from '~/types/members'
 
-const { member } = defineProps({
-  member: {
-    type: Object as () => Member,
-    required: true
-  }
-})
-
-function getSocialIcon(social: SocialLink) {
-  if (social.icon) return social.icon
-  const iconName = social.platform
-  if (!iconName) return getCommonSocialIcon['default']
-  const icon = getCommonSocialIcon[iconName]
-  return icon || getCommonSocialIcon['default']
-}
-
-const avatar = computed(() => {
-  const avatar = member.avatar
-  if (!avatar) {
-    return ''
-  }
-
-  if (avatar.startsWith('/')) {
-    return `https://huggingface.co${avatar}`
-  }
-
-  return avatar
-})
+defineProps<{ member: Member }>()
+const emit = defineEmits<{ view: [event: MouseEvent] }>()
 </script>
+
+<style scoped>
+.member-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 19px 16px;
+  text-align: left;
+  background: var(--site-paper);
+  border: 1px solid var(--site-line);
+  border-radius: 16px;
+  color: var(--site-ink);
+  box-shadow: 0 4px 12px #16265205;
+  transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s;
+}
+button.member-card:is(:hover, :focus-visible) {
+  border-color: var(--site-dim);
+  box-shadow: var(--site-lift);
+  transform: translateY(-2px);
+}
+.avatar {
+  font-size: 18px;
+  box-shadow: 0 0 0 1px var(--site-line);
+}
+.identity {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.identity strong {
+  font-size: 16px;
+  letter-spacing: -0.03em;
+}
+.role,
+.location {
+  display: block;
+  color: var(--site-muted);
+  font-size: 13px;
+  margin-top: 3px;
+}
+.location {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.arrow {
+  flex: none;
+  color: var(--site-soft);
+}
+.member-card:is(:hover, :focus-visible) .arrow {
+  color: var(--site-accent);
+}
+.founder {
+  grid-column: 1 / -1;
+  background: linear-gradient(110deg, var(--site-sky), var(--site-wash));
+}
+.founder .role {
+  color: var(--site-accent);
+  font-weight: 600;
+}
+.introduction {
+  display: none;
+}
+@media (min-width: 800px) {
+  .founder {
+    gap: 20px;
+    padding: 26px 28px;
+  }
+  .founder .avatar {
+    width: 76px;
+    height: 76px;
+    box-shadow: 0 0 0 4px var(--site-paper), 0 4px 18px #2f52b31a;
+  }
+  .founder .identity {
+    flex: 0 0 clamp(140px, 16vw, 220px);
+  }
+  .founder strong {
+    font-size: 20px;
+  }
+  .introduction {
+    display: block;
+    flex: 1;
+    padding-left: clamp(18px, 2.5vw, 36px);
+    border-left: 1px solid var(--site-line);
+    font-size: 14px;
+    color: var(--site-muted);
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+}
+</style>

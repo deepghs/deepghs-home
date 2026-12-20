@@ -1,149 +1,133 @@
 <template>
-  <UContainer>
-    <UPage v-if="article">
-      <UPageHeader
-        :title="article.title"
-        :description="article.description"
-        :ui="{ headline: 'flex flex-col gap-y-8 items-start' }"
-      >
-        <template #headline>
-          <UBreadcrumb
-            :items="[
-              { label: 'Blog', icon: 'i-lucide-newspaper', to: '/blog' },
-              { label: article.title }
-            ]"
-            class="max-w-full"
-          />
-          <div class="flex items-center space-x-2">
-            <span>
-              {{ article.category }}
-            </span>
-            <span class="text-muted">&middot;&nbsp;&nbsp;<time>{{
-              article.date
-            }}</time></span>
-          </div>
-        </template>
-
-        <div class="mt-4 flex flex-wrap items-center gap-6">
+  <article v-if="article" :id="titleId">
+    <SitePageHeader
+      :eyebrow="category"
+      :title="article.title"
+      :description="subtitle"
+    >
+      <template #actions>
+        <div class="byline">
           <UUser
-            v-for="(author, index) in article.authors"
-            :key="index"
+            v-for="author in article.authors"
+            :key="author.name"
             v-bind="author"
-            :description="
-              author.to ? `@${author.to.split('/').pop()}` : undefined
-            "
-          />
-        </div>
-      </UPageHeader>
-
-      <UPage class="lg:gap-24">
-        <UPageBody>
-          <ContentRenderer v-if="article.body" :value="article" />
-
-          <div class="flex flex-wrap items-center justify-between gap-2 mt-12 not-prose">
-            <ULink to="/blog" class="text-primary"> ← Back to blog </ULink>
-            <div class="flex justify-end items-center gap-1.5">
-              <UButton
-                icon="i-lucide-link"
-                label="Copy URL"
-                variant="ghost"
-                color="neutral"
-                @click="copyLink"
-              />
-              <UButton
-                v-for="link in socialLinks"
-                :key="link.to"
-                :icon="link.icon"
-                :to="link.to"
-                :aria-label="`DeepGHS on ${link.label}`"
-                variant="ghost"
-                color="neutral"
-                target="_blank"
-              />
-            </div>
-          </div>
-          <p v-if="showManualCopy" role="status" class="not-prose mt-2 text-sm">
-            Couldn't access the clipboard. Select and copy the article link below.
-            <span class="block select-all break-all font-medium">{{ articleUrl }}</span>
-          </p>
-        </UPageBody>
-
-        <template #right>
-          <UContentToc
-            v-if="article.body && article.body.toc"
-            :links="article.body.toc.links"
-            title="Table of Contents"
-            highlight
+            size="sm"
           >
-            <template #bottom>
-              <div class="hidden lg:block space-y-6">
-                <UPageLinks title="Links" :links="links" />
-                <USeparator type="dashed" />
-              </div>
+            <template v-if="author.name === 'DeepGHS'" #avatar>
+              <AppLogo aria-hidden="true" class="size-8 object-cover object-left" />
             </template>
-          </UContentToc>
-        </template>
-      </UPage>
-    </UPage>
-  </UContainer>
+          </UUser>
+          <time :datetime="article.date">{{ dateFormat.format(new Date(article.date)) }}</time>
+        </div>
+      </template>
+    </SitePageHeader>
+
+    <div class="site-shell site-section reading-layout">
+      <div class="story">
+        <ContentRenderer :value="post" class="story-body" />
+        <div class="story-actions">
+          <NuxtLink to="/blog" class="site-link">
+            <UIcon name="i-lucide-arrow-left" /> Back to blog
+          </NuxtLink>
+          <div class="story-links">
+            <button type="button" class="site-link" @click="copyLink">
+              <UIcon :name="copied ? 'i-lucide-check' : 'i-lucide-link'" />
+              {{ copied ? 'Copied' : 'Copy URL' }}
+            </button>
+            <a
+              v-for="link in socialLinks"
+              :key="link.to"
+              :href="link.to"
+              :aria-label="`DeepGHS on ${link.label}`"
+              target="_blank"
+              rel="noopener"
+            >
+              <UIcon :name="link.icon" class="size-5" />
+            </a>
+          </div>
+        </div>
+        <p v-if="showManualCopy" role="status" class="site-sub mt-3">
+          Couldn't access the clipboard. Select and copy the article link below.
+          <span class="block select-all break-all font-medium">{{ articleUrl }}</span>
+        </p>
+      </div>
+
+      <aside v-if="article.body.toc?.links.length || more?.length" class="article-aside">
+        <UContentToc
+          v-if="article.body.toc?.links.length"
+          :links="article.body.toc.links"
+          title="Table of Contents"
+          highlight
+        />
+        <nav v-if="more?.length" class="related" aria-labelledby="related-title">
+          <h2 id="related-title">
+            More from the blog
+          </h2>
+          <NuxtLink v-for="entry in more" :key="entry.path" :to="entry.path" :prefetch="false">
+            <div>
+              <time :datetime="entry.date">{{ dateFormat.format(new Date(entry.date)) }}</time>
+              <span>{{ entry.title }}</span>
+            </div>
+            <UIcon name="i-lucide-arrow-up-right" class="size-5 shrink-0 text-primary" />
+          </NuxtLink>
+        </nav>
+      </aside>
+    </div>
+  </article>
 </template>
 
 <script setup lang="ts">
 const slug = useRoute().params.slug
-const { data: article } = await useAsyncData(`blog-${slug}`, () => {
-  return queryCollection('blog').path(`/blog/${slug}`).first()
-})
-
-const { copy } = useClipboard()
+const path = `/blog/${slug}`
+const [{ data: article }, { data: more }] = await Promise.all([
+  useAsyncData(`blog:post:${slug}`, () =>
+    queryCollection('blog').path(path).where('draft', '=', false).first()
+  ),
+  useAsyncData(`blog:related:${slug}`, () =>
+    queryCollection('blog').select('title', 'path', 'date')
+      .where('draft', '=', false).where('path', '<>', path)
+      .order('date', 'DESC').limit(2).all()
+  )
+])
 
 if (!article.value) {
-  throw createError({
-    statusCode: 404,
-    statusMessage: 'Article not found',
-    fatal: true
-  })
+  throw createError({ statusCode: 404, statusMessage: 'Article not found', fatal: true })
 }
 
+// Move the matching Markdown heading's anchor to the page title. Keep all other content intact.
+const { body } = article.value
+const [heading, ...rest] = body.value
+const duplicate = Array.isArray(heading) && heading[0] === 'h1' && heading.length === 3 && heading[2] === article.value.title
+const titleId = duplicate && typeof heading[1].id === 'string' ? heading[1].id : undefined
+const post = duplicate ? { ...article.value, body: { ...body, value: rest } } : article.value
+const category = article.value.category && !['Uncategorized', 'Blog'].includes(article.value.category)
+  ? 'Blog · ' + article.value.category
+  : 'Blog'
+const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' })
 const title = article.value.seo?.title || article.value.title
 const description = article.value.seo?.description || article.value.description
+const subtitle = article.value.description?.replace(/[!！.]+$/, '') === article.value.title ? '' : article.value.description
 const articleUrl = `https://deepghs.org${article.value.path.replace(/\/+$/, '')}/`
-const showManualCopy = ref(false)
 
-useHead({
-  link: [{ rel: 'canonical', href: articleUrl }]
-})
-
+useHead({ link: [{ rel: 'canonical', href: articleUrl }] })
 useSeoMeta({
   titleTemplate: '%s · DeepGHS Blog',
   title,
   description,
+  ogType: 'article',
   ogUrl: articleUrl,
   ogDescription: description,
   ogTitle: `${title} · DeepGHS Blog`
 })
 
-const socialLinks = computed(() =>
-  !article.value
-    ? []
-    : [
-        {
-          label: 'GitHub',
-          icon: 'logos:github-icon',
-          to: `https://github.com/deepghs`
-        },
-        {
-          label: 'Hugging Face',
-          icon: 'logos:hugging-face-icon',
-          to: `https://huggingface.co/deepghs`
-        },
-        {
-          label: 'X',
-          icon: 'i-simple-icons-x',
-          to: `https://x.com/DeepGHS`
-        }
-      ]
-)
+const socialLinks = [
+  { label: 'GitHub', icon: 'i-simple-icons-github', to: 'https://github.com/deepghs' },
+  { label: 'Hugging Face', icon: 'i-simple-icons-huggingface', to: 'https://huggingface.co/deepghs' },
+  { label: 'X', icon: 'i-simple-icons-x', to: 'https://x.com/DeepGHS' }
+]
 
+const { copy, copied } = useClipboard()
+const showManualCopy = ref(false)
 async function copyLink() {
   const success = await copy(articleUrl, {
     title: 'Link copied to clipboard',
@@ -151,19 +135,112 @@ async function copyLink() {
   })
   showManualCopy.value = !success
 }
-
-const links = [
-  {
-    icon: 'mdi:github',
-    label: 'GitHub',
-    to: 'https://github.com/deepghs/',
-    target: '_blank'
-  },
-  {
-    icon: 'logos:hugging-face-icon',
-    label: 'Hugging Face',
-    to: 'https://huggingface.co/deepghs',
-    target: '_blank'
-  }
-]
 </script>
+
+<style scoped>
+article {
+  scroll-margin-top: 80px;
+}
+.byline,
+.story-actions,
+.story-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.byline {
+  gap: 12px 20px;
+  font-size: 14px;
+  color: var(--site-muted);
+}
+.reading-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 28%);
+  align-items: start;
+  gap: clamp(28px, 6vw, 100px);
+}
+.story,
+.article-aside {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.story-body {
+  max-width: 72ch;
+  font-size: clamp(16px, 1.4vw, 18px);
+  line-height: 1.85;
+}
+.story-body :deep(p) {
+  color: var(--site-ink);
+  line-height: inherit;
+}
+.story-body :deep(p:first-child) {
+  margin-top: 0;
+}
+.story-body :deep([id]) {
+  scroll-margin-top: 100px;
+}
+.story-actions {
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid var(--site-line);
+}
+.story-links {
+  gap: 2px;
+}
+.story-links button {
+  margin-right: 12px;
+}
+.story-links a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: var(--site-muted);
+}
+.story-links a:hover {
+  background: var(--site-wash);
+  color: var(--site-accent);
+}
+.related {
+  padding: 24px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--site-wash), var(--site-sky));
+}
+.related h2 {
+  font-size: 19px;
+  margin-bottom: 18px;
+}
+.related a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--site-line);
+  font-weight: 600;
+}
+.related a + a {
+  margin-top: 14px;
+}
+.related a:hover {
+  color: var(--site-accent);
+}
+.related time {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--site-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+@media (max-width: 850px) {
+  .reading-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .story-actions {
+    margin-top: 24px;
+  }
+}
+</style>
